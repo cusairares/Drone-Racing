@@ -1,0 +1,31 @@
+# Visual Studio & C++ build outputs
+.vs/
+x64/
+Win32/
+Debug/
+Release/
+Proiect/
+*.user
+*.suo
+*.pdb
+*.ilk
+*.obj
+*.tlog
+*.log
+*.exe
+
+# Word temp files & external course/lab materials
+~$*.docx
+PG5_2026.pdf
+PG 6_2026 finaldocx.pdf
+PG6_1  2026.pdf
+Sablon proiect EGC(1).docx
+Tema de proiectPG 2026.pdf
+
+# Unity generated caches
+UnityProject/Library/
+UnityProject/Temp/
+UnityProject/Obj/
+UnityProject/Build/
+UnityProject/Logs/
+UnityProject/UserSettings/
