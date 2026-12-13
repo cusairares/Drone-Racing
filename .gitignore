@@ -29,3 +29,7 @@ UnityProject/Obj/
 UnityProject/Build/
 UnityProject/Logs/
 UnityProject/UserSettings/
+UnityProject/*.csproj
+UnityProject/*.sln
+UnityProject/.vsconfig
+UnityProject/.vscode/
