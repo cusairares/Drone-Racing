@@ -3,9 +3,7 @@ using UnityEngine;
 namespace DroneRacing
 {
     /// <summary>
-    /// Animația elicelor dronei.
-    /// Rotește cele 4 elice în direcții alternate (CW/CCW) ca la un quadcopter real,
-    /// variind viteza de rotație în funcție de accelerația dronei.
+    /// Animația individuală a celor 4 elice (CW/CCW) comandată direct din mixer-ul Betaflight.
     /// </summary>
     public class PropellerAnimator : MonoBehaviour
     {
@@ -14,8 +12,8 @@ namespace DroneRacing
         public Transform[] propellers = new Transform[4];
 
         [Header("Parametri Rotație (grade/secundă)")]
-        public float idleSpinSpeed = 900f;
-        public float maxSpinSpeed = 2800f;
+        public float idleSpinSpeed = 950f;
+        public float maxSpinSpeed = 4200f;
 
         private DroneController droneController;
 
@@ -26,13 +24,14 @@ namespace DroneRacing
 
         void Update()
         {
-            // Calculăm turația în funcție de viteza curentă a dronei (0.0 -> 1.0)
-            float throttleFactor = droneController != null ? droneController.CurrentSpeedNormalized : 0f;
-            float currentSpeed = Mathf.Lerp(idleSpinSpeed, maxSpinSpeed, throttleFactor);
-
             for (int i = 0; i < propellers.Length; i++)
             {
                 if (propellers[i] == null) continue;
+
+                float motorNorm = droneController != null
+                    ? droneController.GetMotorRpmNorm(i)
+                    : 0f;
+                float currentSpeed = Mathf.Lerp(idleSpinSpeed, maxSpinSpeed, motorNorm);
 
                 // Rotoarele diagonale se învârt în același sens pentru anularea cuplului:
                 // 0 (FL) și 3 (RR) -> sens orar (+1)
