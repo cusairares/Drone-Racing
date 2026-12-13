@@ -1,0 +1,217 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <Style src="RaceHUD.uss" />
+
+    <ui:VisualElement name="root" class="root" picking-mode="Ignore">
+
+        <!-- TRANSPARENT FPV CAMERA OSD -->
+        <ui:VisualElement name="hud-layer" class="hud-layer" picking-mode="Ignore">
+
+            <ui:VisualElement name="reticle-layer" class="reticle-layer" picking-mode="Ignore">
+                <ui:VisualElement name="ladder-pivot" class="ladder-pivot" picking-mode="Ignore">
+                    <ui:VisualElement class="ladder-col" picking-mode="Ignore">
+                        <ui:VisualElement class="ladder-cap" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-cap" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="ladder-col" picking-mode="Ignore">
+                        <ui:VisualElement class="ladder-cap" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-dot" picking-mode="Ignore" />
+                        <ui:VisualElement class="ladder-cap" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="crosshair-center" picking-mode="Ignore">
+                    <ui:VisualElement class="crosshair-ring" picking-mode="Ignore" />
+                    <ui:VisualElement class="crosshair-tick-t" picking-mode="Ignore" />
+                    <ui:VisualElement class="crosshair-tick-b" picking-mode="Ignore" />
+                    <ui:VisualElement class="crosshair-tick-l" picking-mode="Ignore" />
+                    <ui:VisualElement class="crosshair-tick-r" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:Label name="countdown-label" text="3" class="countdown-text" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="bottom-ticks" picking-mode="Ignore">
+                <ui:VisualElement class="bottom-tick" picking-mode="Ignore" />
+                <ui:VisualElement class="bottom-tick" picking-mode="Ignore" />
+                <ui:VisualElement class="bottom-tick" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="gate-marker" class="gate-marker" picking-mode="Ignore">
+                <ui:VisualElement class="gate-diamond" picking-mode="Ignore" />
+                <ui:Label name="gate-dist-label" text="35m" class="gate-dist-label" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <!-- TOP-LEFT: Mode Badge -->
+            <ui:VisualElement class="osd-top-left" picking-mode="Ignore">
+                <ui:Label name="mode-badge" text="ANGLE" class="osd-mode-pill" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <!-- TOP-CENTER: Timer, Lap / Gate, Compass & Split -->
+            <ui:VisualElement class="osd-top-center" picking-mode="Ignore">
+                <ui:Label name="timer-label" text="00:00.00" class="osd-timer" picking-mode="Ignore" />
+                <ui:Label name="gate-label" text="LAP 1/3 · GATE 1/10" class="osd-gate" picking-mode="Ignore" />
+                <ui:VisualElement name="compass-window" class="compass-window" picking-mode="Ignore">
+                    <ui:VisualElement name="compass-track" class="compass-track" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="compass-pointer" picking-mode="Ignore" />
+                <ui:Label name="split-toast" text="" class="osd-split-toast" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <!-- TOP-RIGHT: Altitude & Speed -->
+            <ui:VisualElement class="osd-top-right" picking-mode="Ignore">
+                <ui:VisualElement class="osd-metric-row" picking-mode="Ignore">
+                    <ui:VisualElement class="osd-metric-meta" picking-mode="Ignore">
+                        <ui:Label text="ALT" class="osd-meta-title" picking-mode="Ignore" />
+                        <ui:Label text="m" class="osd-meta-unit" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="alt-label" text="4" class="osd-metric-val" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="osd-metric-row" picking-mode="Ignore">
+                    <ui:VisualElement class="osd-metric-meta" picking-mode="Ignore">
+                        <ui:Label text="SPD" class="osd-meta-title" picking-mode="Ignore" />
+                        <ui:Label text="km/h" class="osd-meta-unit" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="speed-value" text="0" class="osd-metric-val" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:Label name="boost-badge" text="BOOST" class="osd-boost-tag" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <!-- BOTTOM-LEFT: Battery / Throttle / Camera -->
+            <ui:VisualElement class="osd-bottom-left" picking-mode="Ignore">
+                <ui:Label name="battery-label" text="25.2V  6S" class="osd-corner-line" picking-mode="Ignore" />
+                <ui:Label name="throttle-label" text="THR 0%" class="osd-corner-line" picking-mode="Ignore" />
+                <ui:Label name="cam-badge" text="FPV 12° · GOPRO" class="osd-corner-muted" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <!-- BOTTOM-RIGHT: Hints & Fullscreen Toggle -->
+            <ui:VisualElement class="osd-bottom-right" picking-mode="Ignore">
+                <ui:Label name="dda-label" text="DDA Normal (1.00x)" class="osd-corner-muted" picking-mode="Ignore" />
+                <ui:VisualElement class="osd-hints-row" picking-mode="Ignore">
+                    <ui:Label name="hints-label" text="[P] PAUSE  [G] LENS  [F] MODE  [M] AUDIO:ON  [R] RESET" class="osd-hints-text" picking-mode="Ignore" />
+                    <ui:Button name="hud-fullscreen-btn" text="[F11] FULL" class="osd-mini-btn" focusable="false" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <!-- CLEAN MINIMALIST MENU (LIVE 3D AIRFIELD BACKGROUND) -->
+        <ui:VisualElement name="menu-overlay" class="menu-live-backdrop" picking-mode="Ignore">
+            <ui:VisualElement class="menu-rail">
+                <ui:VisualElement class="menu-top">
+                    <ui:Label text="FPV RACING" class="menu-kicker" />
+                    <ui:Label text="AEROPARK" class="menu-title" />
+                    <ui:Label name="menu-best-label" text="Best --  ·  Best Lap --" class="menu-best" />
+
+                    <ui:Button name="start-btn" text="RACE" class="menu-primary-btn" focusable="false" />
+                    <ui:Button name="freeflight-btn" text="FREE FLIGHT" class="menu-secondary-btn" focusable="false" />
+
+                    <ui:VisualElement class="menu-divider" />
+
+                    <ui:VisualElement class="setting-row">
+                        <ui:Label text="Mode" class="setting-label" />
+                        <ui:VisualElement class="tab-group">
+                            <ui:Button name="mode-angle-btn" text="Angle" class="tab-btn selected" focusable="false" />
+                            <ui:Button name="mode-horizon-btn" text="Horizon" class="tab-btn" focusable="false" />
+                            <ui:Button name="mode-acro-btn" text="Acro" class="tab-btn" focusable="false" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="setting-row">
+                        <ui:Label text="Rates" class="setting-label" />
+                        <ui:VisualElement class="tab-group">
+                            <ui:Button name="rates-beg-btn" text="Beg" class="tab-btn" focusable="false" />
+                            <ui:Button name="rates-free-btn" text="Free" class="tab-btn selected" focusable="false" />
+                            <ui:Button name="rates-race-btn" text="Race" class="tab-btn" focusable="false" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="setting-row">
+                        <ui:Label text="Tilt" class="setting-label" />
+                        <ui:VisualElement class="stepper-controls">
+                            <ui:Button name="tilt-down-btn" text="-" class="step-btn" focusable="false" />
+                            <ui:Label name="tilt-val-label" text="12°" class="step-val" />
+                            <ui:Button name="tilt-up-btn" text="+" class="step-btn" focusable="false" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="setting-row">
+                        <ui:Label text="FOV" class="setting-label" />
+                        <ui:VisualElement class="stepper-controls">
+                            <ui:Button name="fov-down-btn" text="-" class="step-btn" focusable="false" />
+                            <ui:Label name="fov-val-label" text="100°" class="step-val" />
+                            <ui:Button name="fov-up-btn" text="+" class="step-btn" focusable="false" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="setting-row">
+                        <ui:Label text="Lens" class="setting-label" />
+                        <ui:Button name="lens-cycle-btn" text="GOPRO HD" class="inline-action-btn" focusable="false" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="setting-row">
+                        <ui:Label text="Display" class="setting-label" />
+                        <ui:Button name="fullscreen-btn" text="1080p Fullscreen" class="inline-action-btn" focusable="false" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="menu-footer">
+                    <ui:Label text="WASD Fly · Q/E Roll · Space/Shift Alt · Alt Boost" class="footer-line" />
+                    <ui:Label text="F Mode · G Lens · P Pause · R Reset" class="footer-line" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- PAUSE OVERLAY -->
+        <ui:VisualElement name="pause-overlay" class="overlay-backdrop">
+            <ui:VisualElement class="modal-card pause-card">
+                <ui:Label text="PAUSED" class="modal-title" />
+                <ui:Button name="pause-resume-btn" text="RESUME [P]" class="menu-primary-btn modal-btn" focusable="false" />
+                <ui:Button name="pause-restart-btn" text="RESTART [R]" class="menu-secondary-btn modal-btn" focusable="false" />
+                <ui:Button name="pause-mode-btn" text="MODE: ANGLE [F]" class="menu-secondary-btn modal-btn" focusable="false" />
+                <ui:Button name="pause-menu-btn" text="MAIN MENU" class="menu-secondary-btn modal-btn" focusable="false" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- FINISH OVERLAY -->
+        <ui:VisualElement name="finish-overlay" class="overlay-backdrop">
+            <ui:VisualElement class="modal-card finish-card">
+                <ui:Label text="COURSE COMPLETE" class="menu-kicker" />
+                <ui:Label name="finish-time" text="00.00 s" class="finish-big-time" />
+
+                <ui:VisualElement class="stat-row">
+                    <ui:Label text="Best Lap" class="stat-label" />
+                    <ui:Label name="best-lap-time" text="00.00 s" class="stat-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat-row">
+                    <ui:Label text="Best Race" class="stat-label" />
+                    <ui:Label name="best-time" text="00.00 s" class="stat-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat-row">
+                    <ui:Label text="DDA" class="stat-label" />
+                    <ui:Label name="finish-dda" text="Normal (1.00x)" class="stat-value" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="btn-row">
+                    <ui:Button name="restart-btn" text="FLY AGAIN [R]" class="menu-primary-btn modal-half-btn" focusable="false" />
+                    <ui:Button name="finish-menu-btn" text="MAIN MENU" class="menu-secondary-btn modal-half-btn" focusable="false" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>
